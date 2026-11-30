@@ -1,6 +1,6 @@
 {
     'name': 'Waste Management',
-    'version': '18.0.2.0',
+    'version': '18.0.2.1',
     'category': 'Operations/Waste Management',
     'summary': 'FMS Waste Management — entries, segregation, collection, recycling, disposal and compliance',
     'description': """
@@ -8,18 +8,30 @@ Waste Management
 ================
 End-to-end waste lifecycle for FMS: dashboard, waste entries, segregation,
 collection schedule, pickup tracking, vendors, recycling, disposal, compliance,
-analytics, settings and audit — backed by Odoo ORM and integrated with
-contacts, products, inventory, fleet, HR and mail.
+analytics, settings and audit.
+
+Standard Odoo dependencies
+--------------------------
+* base / web / mail — core, UI assets, chatter & activities
+* contacts — waste vendors linked to res.partner
+* product — waste materials as product.product
+* uom — quantity units (kg and related UoM)
+* stock — storage / pickup locations (stock.location)
+* hr — responsible employees / drivers (hr.employee)
+* fleet — collection vehicles (fleet.vehicle)
     """,
+    'author': 'Biz-Org',
+    'license': 'LGPL-3',
     'depends': [
         'base',
         'web',
         'mail',
-        'product',
-        'stock',
         'contacts',
-        'fleet',
+        'product',
+        'uom',
+        'stock',
         'hr',
+        'fleet',
     ],
     'data': [
         'security/waste_security.xml',
@@ -39,5 +51,4 @@ contacts, products, inventory, fleet, HR and mail.
     },
     'installable': True,
     'application': True,
-    'license': 'LGPL-3',
 }

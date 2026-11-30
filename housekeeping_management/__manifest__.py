@@ -1,6 +1,6 @@
 {
     'name': 'Housekeeping Management',
-    'version': '18.0.2.1',
+    'version': '18.0.2.2',
     'category': 'Operations/Housekeeping',
     'summary': 'CleanSync Pro housekeeping operations backend and UI',
     'description': """
@@ -8,8 +8,20 @@ Housekeeping Management
 =======================
 Full backend for CleanSync Pro: staff, roster, zones, schedules, tasks,
 checklists, verification, consumables and performance.
+
+Standard Odoo dependencies
+--------------------------
+* base — core ORM, users, companies, sequences
+* web — backend OWL / assets client action
+* mail — chatter, activities, notifications on tasks/zones/staff
     """,
-    'depends': ['base', 'web', 'mail'],
+    'author': 'Biz-Org',
+    'license': 'LGPL-3',
+    'depends': [
+        'base',
+        'web',
+        'mail',
+    ],
     'data': [
         'security/housekeeping_security.xml',
         'security/ir.model.access.csv',
@@ -28,5 +40,4 @@ checklists, verification, consumables and performance.
     },
     'installable': True,
     'application': True,
-    'license': 'LGPL-3',
 }
