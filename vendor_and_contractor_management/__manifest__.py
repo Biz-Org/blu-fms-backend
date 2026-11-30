@@ -1,6 +1,6 @@
 {
     'name': 'Vendor & Contractor Management',
-    'version': '18.0.2.1',
+    'version': '18.0.2.2',
     'category': 'Operations/Vendor Contractor',
     'summary': 'External-party lifecycle: vendors, contractors, contracts, PTW and compliance',
     'description': """
@@ -8,8 +8,22 @@ Vendor & Contractor Management
 ==============================
 Registration, onboarding, documents/compliance, contracts & AMC, workforce,
 attendance & access, daily pass, Permit to Work, performance, reports and audit.
+
+Standard Odoo dependencies
+--------------------------
+* base — partners foundations (res.users, res.company, res.country, currency, attachments)
+* web — backend OWL / assets client action
+* mail — chatter and activities on vendors, contracts, PTW, documents
+* contacts — standard Contacts app (partner directory integration ready)
     """,
-    'depends': ['base', 'web', 'mail'],
+    'author': 'Biz-Org',
+    'license': 'LGPL-3',
+    'depends': [
+        'base',
+        'web',
+        'mail',
+        'contacts',
+    ],
     'data': [
         'security/vendor_contractor_security.xml',
         'security/ir.model.access.csv',
@@ -29,5 +43,4 @@ attendance & access, daily pass, Permit to Work, performance, reports and audit.
     },
     'installable': True,
     'application': True,
-    'license': 'LGPL-3',
 }
